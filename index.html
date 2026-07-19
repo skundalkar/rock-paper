@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100d26" />
+    <title>Hand vs. Machine</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header>
+        <button class="restart-button" id="restart" type="button" aria-label="Restart game">↻ <span>RESTART</span></button>
+        <p class="eyebrow">CAMERA DUEL // NO BUTTONS</p>
+        <h1>Hand vs. <span>Machine</span></h1>
+        <p class="subtitle">Show rock, paper, or scissors. The Machine sees it first.</p>
+      </header>
+
+      <section class="arena" aria-label="Rock paper scissors camera game">
+        <article class="pane human-pane">
+          <div class="score-card"><span>YOU</span><strong id="human-score">00</strong></div>
+          <div class="pane-label"><span class="status-dot"></span> LIVE CAMERA</div>
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="gesture-readout">
+            <span id="gesture-icon">✋</span>
+            <span id="gesture-name">WAITING FOR HAND</span>
+          </div>
+        </article>
+
+        <div class="versus" aria-hidden="true">VS</div>
+
+        <article class="pane machine-pane">
+          <div class="score-card machine-score"><span>MACHINE</span><strong id="machine-score">00</strong></div>
+          <div class="pane-label"><span class="pulse-dot"></span> COUNTER SYSTEM</div>
+          <div class="bot-hand" id="bot-hand">🤖</div>
+          <p class="bot-choice" id="bot-choice">ANALYZING...</p>
+          <div class="machine-grid" aria-hidden="true"></div>
+        </article>
+      </section>
+
+      <section class="console" aria-live="polite">
+        <p id="message">Allow camera access, then hold a gesture steady.</p>
+        <div class="round-meter"><span id="stability-bar"></span></div>
+        <p class="fine-print">The Machine selects its counter the moment it recognizes your hand.</p>
+      </section>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
